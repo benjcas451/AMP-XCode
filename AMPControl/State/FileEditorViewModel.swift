@@ -94,7 +94,9 @@ final class FileEditorViewModel {
             if case .text(let textDocument) = document {
                 if data.count > Self.maxTextSize {
                     throw FileFormatError(
-                        "Textdateien können bis 1 MB in der App bearbeitet werden.")
+                        String(
+                            localized:
+                                "Textdateien können bis 1 MB in der App bearbeitet werden."))
                 }
                 text = textDocument.text
                 savedText = textDocument.text
@@ -107,9 +109,9 @@ final class FileEditorViewModel {
         } catch let failure as FileFormatError {
             phase = .failed(failure.message)
         } catch is CancellationError {
-            phase = .failed("Das Laden wurde abgebrochen.")
+            phase = .failed(String(localized: "Das Laden wurde abgebrochen."))
         } catch {
-            phase = .failed("Unerwarteter Fehler: \(error.localizedDescription)")
+            phase = .failed(String(localized: "Unerwarteter Fehler: \(error.localizedDescription)"))
         }
     }
 
@@ -120,9 +122,9 @@ final class FileEditorViewModel {
             if let problem = textDocument.validationProblem {
                 let confirmed = await dialogs.confirm(
                     ConfirmationPrompt(
-                        title: "Ungültiges \(textDocument.syntax.label)",
-                        message: "\(problem)\n\nTrotzdem speichern?",
-                        confirmLabel: "Trotzdem speichern",
+                        title: String(localized: "Ungültiges \(textDocument.syntax.label)"),
+                        message: String(localized: "\(problem)\n\nTrotzdem speichern?"),
+                        confirmLabel: String(localized: "Trotzdem speichern"),
                         isDestructive: true))
                 guard confirmed else { return }
             }
@@ -146,7 +148,7 @@ final class FileEditorViewModel {
         self.document = document
         savedText = text
         nbtChanged = false
-        toasts.show("„\(file.name)“ gespeichert.")
+        toasts.show(String(localized: "„\(file.name)“ gespeichert."))
         await onClose(true)
     }
 
@@ -156,9 +158,10 @@ final class FileEditorViewModel {
         if hasChanges {
             let confirmed = await dialogs.confirm(
                 ConfirmationPrompt(
-                    title: "Änderungen verwerfen?",
-                    message: "Die Änderungen an „\(file.name)“ wurden nicht gespeichert.",
-                    confirmLabel: "Verwerfen",
+                    title: String(localized: "Änderungen verwerfen?"),
+                    message: String(
+                        localized: "Die Änderungen an „\(file.name)“ wurden nicht gespeichert."),
+                    confirmLabel: String(localized: "Verwerfen"),
                     isDestructive: true))
             guard confirmed else { return }
         }
@@ -192,29 +195,34 @@ final class FileEditorViewModel {
     /// Asks for a new value of `child`, an entry of the tag at `parent`.
     func editValue(_ child: NBTChild, in parent: [Int]) async {
         guard let current = child.value.editText else {
-            toasts.show("Dieser Eintrag ist zu groß, um ihn in der App zu bearbeiten.")
+            toasts.show(
+                String(localized: "Dieser Eintrag ist zu groß, um ihn in der App zu bearbeiten."))
             return
         }
-        var hint = child.value.type.label
+        let typeLabel = child.value.type.label
+        let hint: String
         switch child.value {
-        case .byteArray, .intArray, .longArray: hint += ": Werte durch Komma getrennt"
-        case .byte: hint += " (−128 bis 127, auch true/false)"
-        default: break
+        case .byteArray, .intArray, .longArray:
+            hint = String(localized: "\(typeLabel): Werte durch Komma getrennt")
+        case .byte:
+            hint = String(localized: "\(typeLabel) (−128 bis 127, auch true/false)")
+        default:
+            hint = typeLabel
         }
         let input = await dialogs.requestText(
             TextPrompt(
                 title: child.name,
                 message: hint,
-                placeholder: "Wert",
+                placeholder: String(localized: "Wert"),
                 initialText: current,
-                confirmLabel: "Übernehmen"))
+                confirmLabel: String(localized: "Übernehmen")))
         guard let input, input != current else { return }
         let path = parent + [child.index]
         updateNBT { root in
             try root.modify(at: path) { tag in
                 // The tree may have changed while the prompt was open.
                 guard tag == child.value else {
-                    throw FileFormatError("Der Eintrag ist nicht mehr vorhanden.")
+                    throw FileFormatError(String(localized: "Der Eintrag ist nicht mehr vorhanden."))
                 }
                 tag = try tag.parsing(input)
             }
@@ -224,15 +232,16 @@ final class FileEditorViewModel {
     func removeChild(_ child: NBTChild, from parent: [Int]) async {
         let confirmed = await dialogs.confirm(
             ConfirmationPrompt(
-                title: "Eintrag löschen?",
-                message: "„\(child.name)“ mit allen enthaltenen Werten aus der Datei entfernen?",
-                confirmLabel: "Löschen",
+                title: String(localized: "Eintrag löschen?"),
+                message: String(
+                    localized: "„\(child.name)“ mit allen enthaltenen Werten aus der Datei entfernen?"),
+                confirmLabel: String(localized: "Löschen"),
                 isDestructive: true))
         guard confirmed else { return }
         updateNBT { root in
             try root.modify(at: parent) { tag in
                 guard tag.children?.contains(child) == true else {
-                    throw FileFormatError("Der Eintrag ist nicht mehr vorhanden.")
+                    throw FileFormatError(String(localized: "Der Eintrag ist nicht mehr vorhanden."))
                 }
                 try tag.removeChild(at: child.index)
             }
@@ -246,10 +255,10 @@ final class FileEditorViewModel {
         if case .compound = target {
             let input = await dialogs.requestText(
                 TextPrompt(
-                    title: "Neuer Eintrag",
+                    title: String(localized: "Neuer Eintrag"),
                     message: type.label,
-                    placeholder: "Name",
-                    confirmLabel: "Hinzufügen"))
+                    placeholder: String(localized: "Name"),
+                    confirmLabel: String(localized: "Hinzufügen")))
             guard let input else { return }
             name = input.trimmingCharacters(in: .whitespacesAndNewlines)
         }

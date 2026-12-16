@@ -1,0 +1,731 @@
+{
+  "sourceLanguage" : "de",
+  "strings" : {
+    "„%@“ dauerhaft löschen?" : {
+
+    },
+    "„%@“ gespeichert." : {
+
+    },
+    "„%@“ gibt es in diesem Ordner schon. Beim Ersetzen wandert die bisherige Datei in den Papierkorb von AMP." : {
+
+    },
+    "„%@“ in den Papierkorb verschieben?" : {
+
+    },
+    "„%@“ ist keine ganze Zahl von %@ bis %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "„%1$@“ ist keine ganze Zahl von %2$@ bis %3$@."
+          }
+        }
+      }
+    },
+    "„%@“ ist keine Zahl." : {
+
+    },
+    "„%@“ konnte nicht gelesen werden." : {
+
+    },
+    "„%@“ mit allen enthaltenen Werten aus der Datei entfernen?" : {
+
+    },
+    "„%@“ wird umbenannt." : {
+
+    },
+    "„%@“ wirklich wiederherstellen?" : {
+
+    },
+    "„%@“ wurde hochgeladen." : {
+
+    },
+    "„%@“ wurde in den Papierkorb verschoben." : {
+
+    },
+    "„%@“ wurde nicht vollständig hochgeladen. Bitte die Datei auf dem Server prüfen." : {
+
+    },
+    "(leer)" : {
+
+    },
+    "(ohne Namen)" : {
+
+    },
+    "%@\n\nTrotzdem speichern?" : {
+
+    },
+    "%@ (%lld von %lld)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$lld von %3$lld)"
+          }
+        }
+      }
+    },
+    "%@ (−128 bis 127, auch true/false)" : {
+
+    },
+    "%@ Eintrag" : {
+
+    },
+    "%@ Einträge" : {
+
+    },
+    "%@ fehlgeschlagen." : {
+
+    },
+    "%@ gesendet." : {
+
+    },
+    "%@ Wert" : {
+
+    },
+    "%@ Werte" : {
+
+    },
+    "%@: Aktion „%@“ wirklich ausführen?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: Aktion „%2$@“ wirklich ausführen?"
+          }
+        }
+      }
+    },
+    "%@: Die AMP-Instanz ist nicht gestartet. Jetzt starten?" : {
+
+    },
+    "%@: Die gesamte AMP-Instanz wird gestoppt. Ein laufender Server wird dabei ebenfalls beendet." : {
+
+    },
+    "%@: Werte durch Komma getrennt" : {
+
+    },
+    "%@?" : {
+
+    },
+    "%lld Dateien wurden hochgeladen." : {
+
+    },
+    "%lld von %lld Dateien wurden hochgeladen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld von %2$lld Dateien wurden hochgeladen."
+          }
+        }
+      }
+    },
+    "Abbrechen" : {
+
+    },
+    "Abruf von %@ fehlgeschlagen." : {
+
+    },
+    "Aktualisiert" : {
+
+    },
+    "Als „%@“ hochladen" : {
+
+    },
+    "AMP aktualisiert die Serverdateien aus der konfigurierten Quelle." : {
+
+    },
+    "AMP aktualisiert die Spielserver-Dateien aus der konfigurierten Quelle." : {
+
+    },
+    "AMP Control einrichten" : {
+
+    },
+    "AMP-Instanz: Gestoppt" : {
+
+    },
+    "AMP-Instanz: Läuft" : {
+
+    },
+    "Änderungen verwerfen?" : {
+
+    },
+    "Anmeldung fehlgeschlagen: %@" : {
+
+    },
+    "Anmeldung fehlgeschlagen: keine Session erhalten." : {
+
+    },
+    "Anmeldung fehlgeschlagen. Benutzer oder Passwort falsch?" : {
+
+    },
+    "Anzeigen" : {
+
+    },
+    "API-Methode „%@“ nicht gefunden (Modul %@). Diese Funktion wird von dieser AMP-Installation nicht bereitgestellt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "API-Methode „%1$@“ nicht gefunden (Modul %2$@). Diese Funktion wird von dieser AMP-Installation nicht bereitgestellt."
+          }
+        }
+      }
+    },
+    "Backup „%@“ wird erstellt." : {
+
+    },
+    "Backup „%@“ wird wiederhergestellt." : {
+
+    },
+    "Backup „%@“ wurde gelöscht." : {
+
+    },
+    "Backup erstellen" : {
+
+    },
+    "Backup löschen?" : {
+
+    },
+    "Backup wiederherstellen?" : {
+
+    },
+    "Backup-ID darf nicht leer sein." : {
+
+    },
+    "Backup-Name" : {
+
+    },
+    "Backup-Name darf nicht leer sein." : {
+
+    },
+    "Backups" : {
+
+    },
+    "Bearbeiten" : {
+
+    },
+    "Beenden erzwingen" : {
+
+    },
+    "Befehl eingeben …" : {
+
+    },
+    "Benutzer" : {
+
+    },
+    "Bitte Benutzer eingeben" : {
+
+    },
+    "Bitte Passwort eingeben" : {
+
+    },
+    "Bitte Server-URL eingeben" : {
+
+    },
+    "CPU" : {
+
+    },
+    "Das Laden wurde abgebrochen." : {
+
+    },
+    "Datei %@ bearbeiten" : {
+
+    },
+    "Datei existiert bereits" : {
+
+    },
+    "Datei umbenennen" : {
+
+    },
+    "Dateien" : {
+
+    },
+    "Dateien hochladen" : {
+
+    },
+    "Der Eintrag ist nicht mehr vorhanden." : {
+
+    },
+    "Der Name darf nicht leer sein." : {
+
+    },
+    "Der Statuswechsel wurde noch nicht bestätigt. Bitte die Instanzliste aktualisieren." : {
+
+    },
+    "Die Aktualisierung läuft." : {
+
+    },
+    "Die Änderungen an „%@“ wurden nicht gespeichert." : {
+
+    },
+    "Die bisherige Datei liegt im Papierkorb von AMP." : {
+
+    },
+    "Die Datei enthält keine gültigen NBT-Daten." : {
+
+    },
+    "Die Datei ist in ISO-8859-1 gespeichert; der Text enthält Zeichen, die es dort nicht gibt." : {
+
+    },
+    "Die Datei ist in keinem bekannten NBT-Format (Minecraft Java oder Bedrock)." : {
+
+    },
+    "Die Datei ist keine Textdatei und kann nicht in der App bearbeitet werden." : {
+
+    },
+    "Die Datei ist zu groß, um sie in der App zu bearbeiten (maximal 8 MB)." : {
+
+    },
+    "Die Datei wurde nicht vollständig gespeichert. Bitte den Inhalt auf dem Server prüfen." : {
+
+    },
+    "Die NBT-Daten konnten nicht komprimiert werden." : {
+
+    },
+    "Die Verbindung wurde geschlossen." : {
+
+    },
+    "Diese Liste nimmt nur Einträge vom Typ %@ auf." : {
+
+    },
+    "Dieser Eintrag ist zu groß, um ihn in der App zu bearbeiten." : {
+
+    },
+    "Dieser Eintrag kann nicht als Text bearbeitet werden." : {
+
+    },
+    "Ein Eintrag „%@“ ist bereits vorhanden." : {
+
+    },
+    "Ein laufender Server überschreibt Änderungen an seinen Weltdaten. Am besten vor dem Bearbeiten stoppen." : {
+
+    },
+    "Ein Text ist länger, als NBT speichern kann (65535 Bytes)." : {
+
+    },
+    "Eine Liste enthält Einträge unterschiedlichen Typs." : {
+
+    },
+    "Eine Liste ist länger, als NBT speichern kann." : {
+
+    },
+    "Einen Ordner namens „%@“ gibt es hier schon." : {
+
+    },
+    "Einstellungen" : {
+
+    },
+    "Einstellungen gespeichert." : {
+
+    },
+    "Eintrag hinzufügen" : {
+
+    },
+    "Eintrag löschen?" : {
+
+    },
+    "Eintrag nicht mehr vorhanden" : {
+
+    },
+    "Ereignisse" : {
+
+    },
+    "Erneut" : {
+
+    },
+    "Erneut versuchen" : {
+
+    },
+    "Ersetzen" : {
+
+    },
+    "Erstellen" : {
+
+    },
+    "Fehler" : {
+
+    },
+    "Gesperrt" : {
+
+    },
+    "Gestoppt" : {
+
+    },
+    "Gib die Adresse deines AMP-Panels und deine Zugangsdaten ein. Die Daten werden verschlüsselt auf dem Gerät gespeichert." : {
+
+    },
+    "Header v%u" : {
+
+    },
+    "Hinzufügen" : {
+
+    },
+    "HTTP %lld bei %@/%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "HTTP %1$lld bei %2$@/%3$@"
+          }
+        }
+      }
+    },
+    "https://amp.example.com oder http://192.168.1.10:8080" : {
+
+    },
+    "In den Papierkorb verschieben?" : {
+
+    },
+    "Installiert" : {
+
+    },
+    "Instanz aus" : {
+
+    },
+    "Instanz starten" : {
+
+    },
+    "Instanz starten?" : {
+
+    },
+    "Instanz startet …" : {
+
+    },
+    "Instanz stoppen" : {
+
+    },
+    "Instanz stoppen?" : {
+
+    },
+    "Instanz stoppt …" : {
+
+    },
+    "Instanz wird gestartet …" : {
+
+    },
+    "Instanz wird gestoppt …" : {
+
+    },
+    "Instanzen" : {
+
+    },
+    "Keine Backups vorhanden." : {
+
+    },
+    "Keine Berechtigung für %@/%@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Keine Berechtigung für %1$@/%2$@."
+          }
+        }
+      }
+    },
+    "Keine Dateien gefunden." : {
+
+    },
+    "Keine Einträge." : {
+
+    },
+    "Keine Instanzen gefunden." : {
+
+    },
+    "Keine Settings gefunden." : {
+
+    },
+    "Keine Tasks vorhanden." : {
+
+    },
+    "Kill" : {
+
+    },
+    "Konfiguriert" : {
+
+    },
+    "Konsole" : {
+
+    },
+    "Läuft" : {
+
+    },
+    "Laufzeit: %@" : {
+
+    },
+    "Liste" : {
+
+    },
+    "Löschen" : {
+
+    },
+    "Name" : {
+
+    },
+    "Neuer Eintrag" : {
+
+    },
+    "Neuer Name" : {
+
+    },
+    "Neustart" : {
+
+    },
+    "Neustarten" : {
+
+    },
+    "Niemand online." : {
+
+    },
+    "Noch keine Ausgabe." : {
+
+    },
+    "Öffnen" : {
+
+    },
+    "Ordner „%@“ wird erstellt." : {
+
+    },
+    "Ordner %@ öffnen" : {
+
+    },
+    "Ordner erstellen" : {
+
+    },
+    "Passwort" : {
+
+    },
+    "Pfad darf nicht leer sein." : {
+
+    },
+    "Pfad, z. B. config/addons" : {
+
+    },
+    "RAM" : {
+
+    },
+    "Schläft" : {
+
+    },
+    "Schlafvorbereitung" : {
+
+    },
+    "Schließen" : {
+
+    },
+    "Schlüsselbund-Fehler: %@" : {
+
+    },
+    "Senden" : {
+
+    },
+    "Server verwalten" : {
+
+    },
+    "Server-URL" : {
+
+    },
+    "Server-URL, Benutzer und Passwort werden von diesem Gerät entfernt." : {
+
+    },
+    "Server:" : {
+
+    },
+    "Setting „%@“ gespeichert." : {
+
+    },
+    "Setting-Name darf nicht leer sein." : {
+
+    },
+    "Settings" : {
+
+    },
+    "Speichern" : {
+
+    },
+    "Spieler" : {
+
+    },
+    "Spielserver aktualisieren" : {
+
+    },
+    "Spielserver aktualisieren?" : {
+
+    },
+    "Spielserver wird aktualisiert" : {
+
+    },
+    "Starten" : {
+
+    },
+    "Startet" : {
+
+    },
+    "Status: %@" : {
+
+    },
+    "Stoppe den Server vor einer Aktualisierung." : {
+
+    },
+    "Stoppen" : {
+
+    },
+    "Stoppt" : {
+
+    },
+    "Task „%@“ aktiviert." : {
+
+    },
+    "Task „%@“ deaktiviert." : {
+
+    },
+    "Task-ID darf nicht leer sein." : {
+
+    },
+    "Testen" : {
+
+    },
+    "Text" : {
+
+    },
+    "Textdateien können bis 1 MB in der App bearbeitet werden." : {
+
+    },
+    "Tipp: Lege in AMP einen eigenen Benutzer für die App an und nutze für den Zugriff von unterwegs HTTPS oder ein VPN." : {
+
+    },
+    "Trotzdem speichern" : {
+
+    },
+    "Übergeordneter Ordner" : {
+
+    },
+    "Übernehmen" : {
+
+    },
+    "Übersicht" : {
+
+    },
+    "Überspringen" : {
+
+    },
+    "Umbenennen" : {
+
+    },
+    "Umbenennen benötigt gültige Dateinamen." : {
+
+    },
+    "Unbekannt" : {
+
+    },
+    "Unbekannter Fehler" : {
+
+    },
+    "Unbenannte Einstellung" : {
+
+    },
+    "Unerwarteter Fehler: %@" : {
+
+    },
+    "Ungültige Antwort bei %@." : {
+
+    },
+    "Ungültige Antwort vom Server (kein JSON)." : {
+
+    },
+    "Ungültige URL" : {
+
+    },
+    "Ungültiges %@" : {
+
+    },
+    "unkomprimiert" : {
+
+    },
+    "Unter dieser URL läuft kein AMP-Panel." : {
+
+    },
+    "Update starten" : {
+
+    },
+    "Update wird ausgeführt …" : {
+
+    },
+    "Updates" : {
+
+    },
+    "Upload abbrechen" : {
+
+    },
+    "Upload abgebrochen." : {
+
+    },
+    "UTF-8 mit BOM" : {
+
+    },
+    "Verbergen" : {
+
+    },
+    "Verbindung erfolgreich (%@)." : {
+
+    },
+    "Verbindung fehlgeschlagen: %@" : {
+
+    },
+    "Verbindung fehlgeschlagen: ungültige Server-URL." : {
+
+    },
+    "Verschieben" : {
+
+    },
+    "Verwerfen" : {
+
+    },
+    "Wartet" : {
+
+    },
+    "Wartet auf Eingabe" : {
+
+    },
+    "Wartung" : {
+
+    },
+    "Wert" : {
+
+    },
+    "Wert (%@)" : {
+
+    },
+    "Wiederherstellen" : {
+
+    },
+    "Wird geladen…" : {
+
+    },
+    "Zeile %lld, Spalte %lld: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Zeile %1$lld, Spalte %2$lld: %3$@"
+          }
+        }
+      }
+    },
+    "Zeitplan" : {
+
+    },
+    "Zeitüberschreitung – Server nicht erreichbar." : {
+
+    },
+    "Zugangsdaten löschen" : {
+
+    },
+    "Zugangsdaten löschen?" : {
+
+    }
+  },
+  "version" : "1.0"
+}

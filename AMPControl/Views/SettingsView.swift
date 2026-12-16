@@ -24,15 +24,15 @@ struct SettingsView: View {
             if firstRun {
                 Section {
                     Text(
-                        "Gib die Adresse deines AMP-Panels und deine Zugangsdaten ein. "
-                            + "Die Daten werden verschlüsselt auf dem Gerät gespeichert.")
+                        "Gib die Adresse deines AMP-Panels und deine Zugangsdaten ein. Die Daten werden verschlüsselt auf dem Gerät gespeichert."
+                    )
                 }
             }
 
             Section {
                 TextField(
                     "Server-URL", text: $model.url,
-                    prompt: Text(verbatim: "https://amp.example.com oder http://192.168.1.10:8080")
+                    prompt: Text("https://amp.example.com oder http://192.168.1.10:8080")
                 )
                 .keyboardType(.URL)
                 .textContentType(.URL)
@@ -81,7 +81,7 @@ struct SettingsView: View {
                     .accessibilityIdentifier("settings-password")
 
                     Button(
-                        showsPassword ? "Verbergen" : "Anzeigen",
+                        showsPassword ? String(localized: "Verbergen") : String(localized: "Anzeigen"),
                         systemImage: showsPassword ? "eye.slash" : "eye"
                     ) {
                         showsPassword.toggle()
@@ -127,9 +127,9 @@ struct SettingsView: View {
                 .listRowInsets(EdgeInsets())
             } footer: {
                 Text(
-                    "Tipp: Lege in AMP einen eigenen Benutzer für die App an und "
-                        + "nutze für den Zugriff von unterwegs HTTPS oder ein VPN.")
-                    .padding(.top, 8)
+                    "Tipp: Lege in AMP einen eigenen Benutzer für die App an und nutze für den Zugriff von unterwegs HTTPS oder ein VPN."
+                )
+                .padding(.top, 8)
             }
 
             if app.isConfigured && !firstRun {
@@ -149,7 +149,11 @@ struct SettingsView: View {
             }
         }
         .disabled(model.busy)
-        .navigationTitle(firstRun ? "AMP Control einrichten" : "Einstellungen")
+        .navigationTitle(
+            firstRun
+                ? String(localized: "AMP Control einrichten")
+                : String(localized: "Einstellungen")
+        )
         .navigationBarTitleDisplayMode(firstRun ? .large : .inline)
         .dialogs(model.dialogs)
     }

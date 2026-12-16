@@ -19,7 +19,7 @@ struct KeychainSettingsStore: SettingsStore {
         let status: OSStatus
         var errorDescription: String? {
             let detail = SecCopyErrorMessageString(status, nil) as String? ?? "OSStatus \(status)"
-            return "Schlüsselbund-Fehler: \(detail)"
+            return String(localized: "Schlüsselbund-Fehler: \(detail)")
         }
     }
 

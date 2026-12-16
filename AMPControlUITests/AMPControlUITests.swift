@@ -48,7 +48,7 @@ final class AMPControlUITests: XCTestCase {
     /// gone. Its sheet covers the app, so it has to be answered.
     @MainActor
     private func dismissSavePasswordPrompt(in app: XCUIApplication, timeout: TimeInterval = 0) {
-        let labels = NSPredicate(format: "label IN %@", ["Not Now", "Jetzt nicht"])
+        let labels = NSPredicate(format: "label IN %@", ["Not Now", "Later", "Jetzt nicht", "Später"])
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let deadline = Date().addingTimeInterval(timeout)
         repeat {

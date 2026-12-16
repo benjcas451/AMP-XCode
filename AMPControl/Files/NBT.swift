@@ -26,7 +26,7 @@ enum NBTType: UInt8, CaseIterable, Sendable {
         case .double: "Double"
         case .byteArray: "Byte-Array"
         case .string: "String"
-        case .list: "Liste"
+        case .list: String(localized: "Liste")
         case .compound: "Compound"
         case .intArray: "Int-Array"
         case .longArray: "Long-Array"
@@ -151,7 +151,9 @@ struct NBTReader {
     private let littleEndian: Bool
     private var offset = 0
 
-    private static let invalid = FileFormatError("Die Datei enthält keine gültigen NBT-Daten.")
+    private static var invalid: FileFormatError {
+        FileFormatError(String(localized: "Die Datei enthält keine gültigen NBT-Daten."))
+    }
 
     init(_ bytes: [UInt8], littleEndian: Bool) {
         self.bytes = bytes
@@ -316,7 +318,8 @@ struct NBTWriter {
     private mutating func string(_ text: String) throws {
         let encoded = littleEndian ? Array(text.utf8) : ModifiedUTF8.encode(text)
         guard encoded.count <= Int(UInt16.max) else {
-            throw FileFormatError("Ein Text ist länger, als NBT speichern kann (65535 Bytes).")
+            throw FileFormatError(
+                String(localized: "Ein Text ist länger, als NBT speichern kann (65535 Bytes)."))
         }
         unsigned(UInt64(encoded.count), size: 2)
         bytes.append(contentsOf: encoded)
@@ -324,7 +327,8 @@ struct NBTWriter {
 
     private mutating func count(_ count: Int) throws {
         guard count <= Int(Int32.max) else {
-            throw FileFormatError("Eine Liste ist länger, als NBT speichern kann.")
+            throw FileFormatError(
+                String(localized: "Eine Liste ist länger, als NBT speichern kann."))
         }
         signed(Int64(count), size: 4)
     }
@@ -350,7 +354,8 @@ struct NBTWriter {
             try string(text)
         case .list(let elementType, let items):
             guard items.allSatisfy({ $0.type == elementType }) else {
-                throw FileFormatError("Eine Liste enthält Einträge unterschiedlichen Typs.")
+                throw FileFormatError(
+                    String(localized: "Eine Liste enthält Einträge unterschiedlichen Typs."))
             }
             bytes.append(elementType.rawValue)
             try count(items.count)
@@ -395,11 +400,13 @@ struct NBTFormat: Equatable, Sendable {
     var label: String {
         var parts = [littleEndian ? "Bedrock Edition (Little-Endian)" : "Java Edition (Big-Endian)"]
         switch compression {
-        case .none: parts.append("unkomprimiert")
+        case .none: parts.append(String(localized: "unkomprimiert"))
         case .gzip: parts.append("gzip")
         case .zlib: parts.append("zlib")
         }
-        if let bedrockHeaderVersion { parts.append("Header v\(bedrockHeaderVersion)") }
+        if let bedrockHeaderVersion {
+            parts.append(String(localized: "Header v\(bedrockHeaderVersion)"))
+        }
         return parts.joined(separator: " · ")
     }
 }
@@ -409,8 +416,12 @@ struct NBTFile: Equatable, Sendable {
     var format: NBTFormat
     var root: NBTNamedTag
 
-    static let unknownFormat = FileFormatError(
-        "Die Datei ist in keinem bekannten NBT-Format (Minecraft Java oder Bedrock).")
+    static var unknownFormat: FileFormatError {
+        FileFormatError(
+            String(
+                localized:
+                    "Die Datei ist in keinem bekannten NBT-Format (Minecraft Java oder Bedrock)."))
+    }
 
     init(format: NBTFormat, root: NBTNamedTag) {
         self.format = format
@@ -491,7 +502,8 @@ struct NBTFile: Equatable, Sendable {
                 return try Zlib.compress(
                     Data(bytes), as: format.compression == .gzip ? .gzip : .zlib)
             } catch {
-                throw FileFormatError("Die NBT-Daten konnten nicht komprimiert werden.")
+                throw FileFormatError(
+                    String(localized: "Die NBT-Daten konnten nicht komprimiert werden."))
             }
         }
     }
@@ -539,7 +551,9 @@ extension NBTValue {
         return children[index].value.value(at: path.dropFirst())
     }
 
-    private static let missing = FileFormatError("Der Eintrag ist nicht mehr vorhanden.")
+    private static var missing: FileFormatError {
+        FileFormatError(String(localized: "Der Eintrag ist nicht mehr vorhanden."))
+    }
 
     /// Applies `change` to the tag reached by following `path`.
     mutating func modify(
@@ -584,15 +598,21 @@ extension NBTValue {
     mutating func appendChild(_ value: NBTValue, name: String = "") throws {
         switch self {
         case .compound(var entries):
-            guard !name.isEmpty else { throw FileFormatError("Der Name darf nicht leer sein.") }
+            guard !name.isEmpty else {
+                throw FileFormatError(String(localized: "Der Name darf nicht leer sein."))
+            }
             guard !entries.contains(where: { $0.name == name }) else {
-                throw FileFormatError("Ein Eintrag „\(name)“ ist bereits vorhanden.")
+                throw FileFormatError(
+                    String(localized: "Ein Eintrag „\(name)“ ist bereits vorhanden."))
             }
             entries.append(NBTNamedTag(name: name, value: value))
             self = .compound(entries)
         case .list(let elementType, var items):
             guard items.isEmpty || elementType == value.type else {
-                throw FileFormatError("Diese Liste nimmt nur Einträge vom Typ \(elementType.label) auf.")
+                throw FileFormatError(
+                    String(
+                        localized:
+                            "Diese Liste nimmt nur Einträge vom Typ \(elementType.label) auf."))
             }
             items.append(value)
             self = .list(value.type, items)
@@ -611,16 +631,26 @@ extension NBTValue {
         case .float(let value): String(value)
         case .double(let value): String(value)
         case .string(let value): value
-        case .byteArray(let values): Self.countLabel(values.count, "Wert", "Werte")
-        case .intArray(let values): Self.countLabel(values.count, "Wert", "Werte")
-        case .longArray(let values): Self.countLabel(values.count, "Wert", "Werte")
-        case .list(_, let items): Self.countLabel(items.count, "Eintrag", "Einträge")
-        case .compound(let entries): Self.countLabel(entries.count, "Eintrag", "Einträge")
+        case .byteArray(let values): Self.valueCountLabel(values.count)
+        case .intArray(let values): Self.valueCountLabel(values.count)
+        case .longArray(let values): Self.valueCountLabel(values.count)
+        case .list(_, let items): Self.entryCountLabel(items.count)
+        case .compound(let entries): Self.entryCountLabel(entries.count)
         }
     }
 
-    private static func countLabel(_ count: Int, _ one: String, _ many: String) -> String {
-        "\(count) \(count == 1 ? one : many)"
+    private static func valueCountLabel(_ count: Int) -> String {
+        let countText = String(count)
+        return count == 1
+            ? String(localized: "\(countText) Wert")
+            : String(localized: "\(countText) Werte")
+    }
+
+    private static func entryCountLabel(_ count: Int) -> String {
+        let countText = String(count)
+        return count == 1
+            ? String(localized: "\(countText) Eintrag")
+            : String(localized: "\(countText) Einträge")
     }
 
     /// The text a user edits; `nil` for tags that are not edited as text.
@@ -655,8 +685,10 @@ extension NBTValue {
             default: break
             }
             guard let value = T(text) else {
+                let min = String(T.min)
+                let max = String(T.max)
                 throw FileFormatError(
-                    "„\(text)“ ist keine ganze Zahl von \(T.min) bis \(T.max).")
+                    String(localized: "„\(text)“ ist keine ganze Zahl von \(min) bis \(max)."))
             }
             return value
         }
@@ -669,7 +701,7 @@ extension NBTValue {
 
         func decimal<T: LosslessStringConvertible>(_ type: T.Type) throws -> T {
             guard let value = T(trimmed.replacingOccurrences(of: ",", with: ".")) else {
-                throw FileFormatError("„\(trimmed)“ ist keine Zahl.")
+                throw FileFormatError(String(localized: "„\(trimmed)“ ist keine Zahl."))
             }
             return value
         }
@@ -686,7 +718,8 @@ extension NBTValue {
         case .intArray: return .intArray(try array(Int32.self))
         case .longArray: return .longArray(try array(Int64.self))
         case .list, .compound:
-            throw FileFormatError("Dieser Eintrag kann nicht als Text bearbeitet werden.")
+            throw FileFormatError(
+                String(localized: "Dieser Eintrag kann nicht als Text bearbeitet werden."))
         }
     }
 }

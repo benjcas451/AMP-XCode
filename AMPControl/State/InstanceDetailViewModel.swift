@@ -9,15 +9,15 @@ enum DetailTab: String, CaseIterable, Identifiable, Sendable {
 
     var label: String {
         switch self {
-        case .overview: "Übersicht"
-        case .console: "Konsole"
-        case .users: "Spieler"
-        case .backups: "Backups"
-        case .files: "Dateien"
-        case .settings: "Settings"
-        case .tasks: "Zeitplan"
-        case .events: "Ereignisse"
-        case .updates: "Updates"
+        case .overview: String(localized: "Übersicht")
+        case .console: String(localized: "Konsole")
+        case .users: String(localized: "Spieler")
+        case .backups: String(localized: "Backups")
+        case .files: String(localized: "Dateien")
+        case .settings: String(localized: "Settings")
+        case .tasks: String(localized: "Zeitplan")
+        case .events: String(localized: "Ereignisse")
+        case .updates: String(localized: "Updates")
         }
     }
 
@@ -211,7 +211,8 @@ final class InstanceDetailViewModel {
             tabErrors[tab] = failure.message
         } catch is CancellationError {
         } catch {
-            tabErrors[tab] = "Unerwarteter Fehler: \(error.localizedDescription)"
+            tabErrors[tab] = String(
+                localized: "Unerwarteter Fehler: \(error.localizedDescription)")
         }
         loadingTabs.remove(tab)
         refreshTabs()
@@ -300,23 +301,27 @@ final class InstanceDetailViewModel {
     // MARK: Server
 
     func startServer() async {
-        await runServerAction("Starten") { try await self.client.startServer(self.id) }
+        await runServerAction(String(localized: "Starten")) {
+            try await self.client.startServer(self.id)
+        }
     }
 
     func stopServer() async {
-        await runServerAction("Stoppen", confirm: true) {
+        await runServerAction(String(localized: "Stoppen"), confirm: true) {
             try await self.client.stopServer(self.id)
         }
     }
 
     func restartServer() async {
-        await runServerAction("Neustarten", confirm: true) {
+        await runServerAction(String(localized: "Neustarten"), confirm: true) {
             try await self.client.restartServer(self.id)
         }
     }
 
     func killServer() async {
-        await runServerAction("Beenden erzwingen", confirm: true, destructive: true) {
+        await runServerAction(
+            String(localized: "Beenden erzwingen"), confirm: true, destructive: true
+        ) {
             try await self.client.killServer(self.id)
         }
     }
@@ -329,12 +334,12 @@ final class InstanceDetailViewModel {
     ) async {
         if needsConfirmation {
             let confirmed = await confirm(
-                "\(label)?",
-                "\(instance.displayName): Aktion „\(label)“ wirklich ausführen?",
+                String(localized: "\(label)?"),
+                String(localized: "\(instance.displayName): Aktion „\(label)“ wirklich ausführen?"),
                 button: label, destructive: destructive)
             guard confirmed else { return }
         }
-        await perform(.server, success: "\(label) gesendet.", action)
+        await perform(.server, success: String(localized: "\(label) gesendet."), action)
         await poll()
     }
 
@@ -365,14 +370,14 @@ final class InstanceDetailViewModel {
     func createBackup() async {
         let input = await dialogs.requestText(
             TextPrompt(
-                title: "Backup erstellen",
-                placeholder: "Backup-Name",
+                title: String(localized: "Backup erstellen"),
+                placeholder: String(localized: "Backup-Name"),
                 initialText: Self.nextBackupName(),
-                confirmLabel: "Erstellen"
+                confirmLabel: String(localized: "Erstellen")
             ))
         guard let name = input?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty
         else { return }
-        await perform(.backups, success: "Backup „\(name)“ wird erstellt.") {
+        await perform(.backups, success: String(localized: "Backup „\(name)“ wird erstellt.")) {
             try await self.client.createBackup(self.id, name: name)
             await self.loadBackups()
         }
@@ -381,10 +386,13 @@ final class InstanceDetailViewModel {
     func restoreBackup(_ backup: BackupEntry) async {
         guard
             await confirm(
-                "Backup wiederherstellen?", "„\(backup.name)“ wirklich wiederherstellen?",
-                button: "Wiederherstellen")
+                String(localized: "Backup wiederherstellen?"),
+                String(localized: "„\(backup.name)“ wirklich wiederherstellen?"),
+                button: String(localized: "Wiederherstellen"))
         else { return }
-        await perform(.backups, success: "Backup „\(backup.name)“ wird wiederhergestellt.") {
+        await perform(
+            .backups, success: String(localized: "Backup „\(backup.name)“ wird wiederhergestellt.")
+        ) {
             try await self.client.restoreBackup(self.id, backupID: backup.id)
             await self.loadBackups()
         }
@@ -393,10 +401,13 @@ final class InstanceDetailViewModel {
     func deleteBackup(_ backup: BackupEntry) async {
         guard
             await confirm(
-                "Backup löschen?", "„\(backup.name)“ dauerhaft löschen?",
-                button: "Löschen", destructive: true)
+                String(localized: "Backup löschen?"),
+                String(localized: "„\(backup.name)“ dauerhaft löschen?"),
+                button: String(localized: "Löschen"), destructive: true)
         else { return }
-        await perform(.backups, success: "Backup „\(backup.name)“ wurde gelöscht.") {
+        await perform(
+            .backups, success: String(localized: "Backup „\(backup.name)“ wurde gelöscht.")
+        ) {
             try await self.client.deleteBackup(self.id, backupID: backup.id)
             await self.loadBackups()
         }
@@ -407,14 +418,14 @@ final class InstanceDetailViewModel {
     func createFolder() async {
         let input = await dialogs.requestText(
             TextPrompt(
-                title: "Ordner erstellen",
-                placeholder: "Pfad, z. B. config/addons",
-                confirmLabel: "Erstellen"
+                title: String(localized: "Ordner erstellen"),
+                placeholder: String(localized: "Pfad, z. B. config/addons"),
+                confirmLabel: String(localized: "Erstellen")
             ))
         guard let path = input?.trimmingCharacters(in: .whitespacesAndNewlines), !path.isEmpty
         else { return }
         let fullPath = directory.isEmpty ? path : "\(directory)/\(path)"
-        await perform(.files, success: "Ordner „\(path)“ wird erstellt.") {
+        await perform(.files, success: String(localized: "Ordner \u{201E}\(path)\u{201C} wird erstellt.")) {
             try await self.client.createDirectory(self.id, path: fullPath)
             await self.loadFiles()
         }
@@ -423,10 +434,14 @@ final class InstanceDetailViewModel {
     func deleteFile(_ file: FileEntry) async {
         guard
             await confirm(
-                "In den Papierkorb verschieben?", "„\(file.path)“ in den Papierkorb verschieben?",
-                button: "Verschieben", destructive: true)
+                String(localized: "In den Papierkorb verschieben?"),
+                String(localized: "„\(file.path)“ in den Papierkorb verschieben?"),
+                button: String(localized: "Verschieben"), destructive: true)
         else { return }
-        await perform(.files, success: "„\(file.name)“ wurde in den Papierkorb verschoben.") {
+        await perform(
+            .files,
+            success: String(localized: "„\(file.name)“ wurde in den Papierkorb verschoben.")
+        ) {
             try await self.client.deleteFile(
                 self.id, path: file.path, isDirectory: file.isDirectory)
             await self.loadFiles()
@@ -436,15 +451,15 @@ final class InstanceDetailViewModel {
     func renameFile(_ file: FileEntry) async {
         let input = await dialogs.requestText(
             TextPrompt(
-                title: "Datei umbenennen",
-                placeholder: "Neuer Name",
+                title: String(localized: "Datei umbenennen"),
+                placeholder: String(localized: "Neuer Name"),
                 initialText: file.name,
-                confirmLabel: "Umbenennen"
+                confirmLabel: String(localized: "Umbenennen")
             ))
         guard let newName = input?.trimmingCharacters(in: .whitespacesAndNewlines),
             !newName.isEmpty, newName != file.name
         else { return }
-        await perform(.files, success: "„\(file.name)“ wird umbenannt.") {
+        await perform(.files, success: String(localized: "„\(file.name)“ wird umbenannt.")) {
             try await self.client.renameFile(
                 self.id, path: file.path, newName: newName, isDirectory: file.isDirectory)
             await self.loadFiles()
@@ -505,9 +520,10 @@ final class InstanceDetailViewModel {
                 // A listing without sizes reports 0 and cannot be compared.
                 let size = stored?.sizeBytes ?? 0
                 if stored == nil || (size > 0 && size != file.size) {
-                    report.problem =
-                        "„\(file.name)“ wurde nicht vollständig hochgeladen. "
-                        + "Bitte die Datei auf dem Server prüfen."
+                    report.problem = String(
+                        localized:
+                            "„\(file.name)“ wurde nicht vollständig hochgeladen. Bitte die Datei auf dem Server prüfen."
+                    )
                     break
                 }
             }
@@ -516,13 +532,16 @@ final class InstanceDetailViewModel {
         if let problem = report.problem {
             toasts.show(problem, isError: true)
         } else if report.cancelled {
-            toasts.show("Upload abgebrochen.")
+            toasts.show(String(localized: "Upload abgebrochen."))
         } else if sources.count == 1, let file = report.sent.first {
-            toasts.show("„\(file.name)“ wurde hochgeladen.")
+            toasts.show(String(localized: "„\(file.name)“ wurde hochgeladen."))
         } else if report.sent.count == sources.count {
-            toasts.show("\(report.sent.count) Dateien wurden hochgeladen.")
+            toasts.show(String(localized: "\(report.sent.count) Dateien wurden hochgeladen."))
         } else if !report.sent.isEmpty {
-            toasts.show("\(report.sent.count) von \(sources.count) Dateien wurden hochgeladen.")
+            toasts.show(
+                String(
+                    localized:
+                        "\(report.sent.count) von \(sources.count) Dateien wurden hochgeladen."))
         }
     }
 
@@ -581,12 +600,14 @@ final class InstanceDetailViewModel {
                 } else if let failure = error as? AMPError {
                     report.problem = "„\(name)“: \(failure.message)"
                 } else {
-                    report.problem = "„\(name)“ konnte nicht gelesen werden."
+                    report.problem = String(localized: "„\(name)“ konnte nicht gelesen werden.")
                 }
                 if replaced != nil, started {
-                    let hint = "Die bisherige Datei liegt im Papierkorb von AMP."
-                    report.problem = [report.problem ?? "Upload abgebrochen.", hint]
-                        .joined(separator: " ")
+                    let hint = String(localized: "Die bisherige Datei liegt im Papierkorb von AMP.")
+                    report.problem = [
+                        report.problem ?? String(localized: "Upload abgebrochen."), hint,
+                    ]
+                    .joined(separator: " ")
                 }
                 break
             }
@@ -598,20 +619,27 @@ final class InstanceDetailViewModel {
         with existing: FileEntry, taken: [String: FileEntry], isOnlyFile: Bool
     ) async -> ConflictAnswer {
         let free = Self.numberedName(for: existing.name) { taken[$0] != nil }
-        var options = [ChoicePrompt.Option(label: "Als „\(free)“ hochladen")]
-        var message = "Einen Ordner namens „\(existing.name)“ gibt es hier schon."
+        var options = [
+            ChoicePrompt.Option(label: String(localized: "Als „\(free)“ hochladen"))
+        ]
+        var message = String(
+            localized: "Einen Ordner namens „\(existing.name)“ gibt es hier schon.")
         if !existing.isDirectory {
-            options.insert(ChoicePrompt.Option(label: "Ersetzen", isDestructive: true), at: 0)
-            message =
-                "„\(existing.name)“ gibt es in diesem Ordner schon. Beim Ersetzen wandert "
-                + "die bisherige Datei in den Papierkorb von AMP."
+            options.insert(
+                ChoicePrompt.Option(label: String(localized: "Ersetzen"), isDestructive: true),
+                at: 0)
+            message = String(
+                localized:
+                    "„\(existing.name)“ gibt es in diesem Ordner schon. Beim Ersetzen wandert die bisherige Datei in den Papierkorb von AMP."
+            )
         }
         let choice = await dialogs.choose(
             ChoicePrompt(
-                title: "Datei existiert bereits",
+                title: String(localized: "Datei existiert bereits"),
                 message: message,
                 options: options,
-                cancelLabel: isOnlyFile ? "Abbrechen" : "Überspringen"
+                cancelLabel: isOnlyFile
+                    ? String(localized: "Abbrechen") : String(localized: "Überspringen")
             ))
         guard let choice else { return .skip }
         return options[choice].isDestructive ? .replace : .rename(free)
@@ -647,12 +675,16 @@ final class InstanceDetailViewModel {
             TextPrompt(
                 title: setting.displayName,
                 message: details.filter { !$0.isEmpty }.joined(separator: "\n\n"),
-                placeholder: setting.type.isEmpty ? "Wert" : "Wert (\(setting.type))",
+                placeholder: setting.type.isEmpty
+                    ? String(localized: "Wert")
+                    : String(localized: "Wert (\(setting.type))"),
                 initialText: setting.value,
-                confirmLabel: "Speichern"
+                confirmLabel: String(localized: "Speichern")
             ))
         guard let newValue, newValue != setting.value else { return }
-        await perform(.settings, success: "Setting „\(setting.displayName)“ gespeichert.") {
+        await perform(
+            .settings, success: String(localized: "Setting „\(setting.displayName)“ gespeichert.")
+        ) {
             try await self.client.setSetting(self.id, node: setting.node, value: newValue)
             await self.loadSettings()
         }
@@ -661,8 +693,11 @@ final class InstanceDetailViewModel {
     // MARK: Schedule
 
     func toggleTask(_ task: SchedulerTask) async {
-        let outcome = task.enabled ? "deaktiviert" : "aktiviert"
-        await perform(.tasks, success: "Task „\(task.name)“ \(outcome).") {
+        let success =
+            task.enabled
+            ? String(localized: "Task „\(task.name)“ deaktiviert.")
+            : String(localized: "Task „\(task.name)“ aktiviert.")
+        await perform(.tasks, success: success) {
             try await self.client.setTaskEnabled(
                 self.id, taskID: task.id, enabled: !task.enabled)
             await self.loadTasks()
@@ -674,11 +709,13 @@ final class InstanceDetailViewModel {
     func runUpdate() async {
         guard
             await confirm(
-                "Spielserver aktualisieren?",
-                "AMP aktualisiert die Spielserver-Dateien aus der konfigurierten Quelle.",
-                button: "Update starten")
+                String(localized: "Spielserver aktualisieren?"),
+                String(
+                    localized:
+                        "AMP aktualisiert die Spielserver-Dateien aus der konfigurierten Quelle."),
+                button: String(localized: "Update starten"))
         else { return }
-        await perform(.update, success: "Update wird ausgeführt …") {
+        await perform(.update, success: String(localized: "Update wird ausgeführt …")) {
             try await self.client.runUpdate(self.id)
             await self.loadUpdateStatus()
         }

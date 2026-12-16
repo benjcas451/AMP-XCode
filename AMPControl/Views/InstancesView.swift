@@ -34,7 +34,7 @@ struct InstancesView: View {
     @ViewBuilder private var content: some View {
         if let instances = model.instances {
             if instances.isEmpty {
-                message("Keine Instanzen gefunden.", systemImage: "tray")
+                message(String(localized: "Keine Instanzen gefunden."), systemImage: "tray")
             } else {
                 ScrollView {
                     LazyVStack(spacing: 8) {
@@ -105,8 +105,14 @@ private struct InstanceTile: View {
     private var idle: Bool { starting == nil }
 
     private var processStatus: String {
-        if let starting { return starting ? "Instanz startet …" : "Instanz stoppt …" }
-        return "AMP-Instanz: \(instance.running ? "Läuft" : "Gestoppt")"
+        if let starting {
+            return starting
+                ? String(localized: "Instanz startet …")
+                : String(localized: "Instanz stoppt …")
+        }
+        return instance.running
+            ? String(localized: "AMP-Instanz: Läuft")
+            : String(localized: "AMP-Instanz: Gestoppt")
     }
 
     var body: some View {
@@ -149,7 +155,11 @@ private struct InstanceTile: View {
                             ProgressView()
                                 .controlSize(.small)
                         }
-                        Text(instance.running ? "Instanz stoppen" : "Instanz starten")
+                        Text(
+                            instance.running
+                                ? String(localized: "Instanz stoppen")
+                                : String(localized: "Instanz starten")
+                        )
                     }
                 }
                 .buttonStyle(.bordered)

@@ -38,22 +38,22 @@ enum ApplicationState: Int, CaseIterable, Sendable {
 
     var label: String {
         switch self {
-        case .undefined: "Unbekannt"
-        case .stopped: "Gestoppt"
-        case .preStart, .starting: "Startet"
-        case .configuring: "Konfiguriert"
-        case .ready: "Läuft"
-        case .restarting: "Neustart"
-        case .stopping: "Stoppt"
-        case .preparingForSleep: "Schlafvorbereitung"
-        case .sleeping: "Schläft"
-        case .waiting: "Wartet"
-        case .installing: "Installiert"
-        case .updating: "Aktualisiert"
-        case .awaitingUserInput: "Wartet auf Eingabe"
-        case .failed: "Fehler"
-        case .suspended: "Gesperrt"
-        case .maintenance: "Wartung"
+        case .undefined: String(localized: "Unbekannt")
+        case .stopped: String(localized: "Gestoppt")
+        case .preStart, .starting: String(localized: "Startet")
+        case .configuring: String(localized: "Konfiguriert")
+        case .ready: String(localized: "Läuft")
+        case .restarting: String(localized: "Neustart")
+        case .stopping: String(localized: "Stoppt")
+        case .preparingForSleep: String(localized: "Schlafvorbereitung")
+        case .sleeping: String(localized: "Schläft")
+        case .waiting: String(localized: "Wartet")
+        case .installing: String(localized: "Installiert")
+        case .updating: String(localized: "Aktualisiert")
+        case .awaitingUserInput: String(localized: "Wartet auf Eingabe")
+        case .failed: String(localized: "Fehler")
+        case .suspended: String(localized: "Gesperrt")
+        case .maintenance: String(localized: "Wartung")
         }
     }
 
@@ -90,9 +90,9 @@ struct Metric: Hashable, Sendable, Identifiable {
 
     var label: String {
         switch name {
-        case "CPU Usage": "CPU"
-        case "Memory Usage": "RAM"
-        case "Active Users": "Spieler"
+        case "CPU Usage": String(localized: "CPU")
+        case "Memory Usage": String(localized: "RAM")
+        case "Active Users": String(localized: "Spieler")
         default: name
         }
     }
@@ -221,7 +221,7 @@ struct SettingEntry: Hashable, Sendable, Identifiable {
             words.append(character)
         }
         words = words.trimmingCharacters(in: .whitespacesAndNewlines)
-        return words.isEmpty ? "Unbenannte Einstellung" : words
+        return words.isEmpty ? String(localized: "Unbenannte Einstellung") : words
     }
 }
 

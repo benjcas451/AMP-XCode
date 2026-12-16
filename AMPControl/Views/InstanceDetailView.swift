@@ -182,7 +182,7 @@ private struct OverviewTab: View {
                             Text(state.label)
                                 .font(.headline)
                             if !status.uptime.isEmpty && state.isRunning {
-                                Text(verbatim: "Laufzeit: \(status.uptime)")
+                                Text("Laufzeit: \(status.uptime)")
                                     .font(.subheadline)
                                     .foregroundStyle(.secondary)
                             }
@@ -487,12 +487,15 @@ private struct FilesTab: View {
     private func uploadProgress(_ upload: UploadProgress) -> some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 6) {
-                Text(
-                    verbatim: upload.count > 1
-                        ? "\(upload.name) (\(upload.position) von \(upload.count))" : upload.name
-                )
-                .font(.footnote)
-                .lineLimit(1)
+                if upload.count > 1 {
+                    Text("\(upload.name) (\(upload.position) von \(upload.count))")
+                        .font(.footnote)
+                        .lineLimit(1)
+                } else {
+                    Text(verbatim: upload.name)
+                        .font(.footnote)
+                        .lineLimit(1)
+                }
                 ProgressView(value: upload.fraction)
             }
             Button("Upload abbrechen", systemImage: "xmark.circle.fill") {
@@ -568,7 +571,8 @@ private struct SettingsTab: View {
 
     /// The value in bold, followed by its type.
     private static func value(of setting: SettingEntry) -> AttributedString {
-        var value = AttributedString(setting.value.isEmpty ? "(leer)" : setting.value)
+        var value = AttributedString(
+            setting.value.isEmpty ? String(localized: "(leer)") : setting.value)
         value.swiftUI.font = Font.footnote.weight(.semibold)
         if setting.type.isEmpty { return value }
         var type = AttributedString(" • \(setting.type)")
@@ -679,11 +683,11 @@ private struct UpdatesTab: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(
                                 updating
-                                    ? "Spielserver wird aktualisiert"
-                                    : "Spielserver aktualisieren"
+                                    ? String(localized: "Spielserver wird aktualisiert")
+                                    : String(localized: "Spielserver aktualisieren")
                             )
                             .font(.headline)
-                            Text(verbatim: "Status: \(state.label)")
+                            Text("Status: \(state.label)")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
@@ -692,10 +696,14 @@ private struct UpdatesTab: View {
 
                     Text(
                         canUpdate
-                            ? "AMP aktualisiert die Serverdateien aus der konfigurierten Quelle."
+                            ? String(
+                                localized:
+                                    "AMP aktualisiert die Serverdateien aus der konfigurierten Quelle."
+                            )
                             : updating
-                                ? "Die Aktualisierung läuft."
-                                : "Stoppe den Server vor einer Aktualisierung."
+                                ? String(localized: "Die Aktualisierung läuft.")
+                                : String(
+                                    localized: "Stoppe den Server vor einer Aktualisierung.")
                     )
 
                     Button("Update starten", systemImage: "arrow.down.circle") {
