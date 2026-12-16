@@ -29,7 +29,7 @@ struct ChoicePrompt: Identifiable, Equatable, Sendable {
     var title: String
     var message: String
     var options: [Option]
-    var cancelLabel = "Abbrechen"
+    var cancelLabel = String(localized: "Abbrechen")
 }
 
 /// Lets a view model ask the user something in the middle of an async flow:

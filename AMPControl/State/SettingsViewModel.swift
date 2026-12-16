@@ -40,15 +40,15 @@ final class SettingsViewModel {
         var errors: [Field: String] = [:]
         let normalized = AMPClient.normalizeURL(url)
         if normalized.isEmpty {
-            errors[.url] = "Bitte Server-URL eingeben"
+            errors[.url] = String(localized: "Bitte Server-URL eingeben")
         } else if (URLComponents(string: normalized)?.host ?? "").isEmpty {
-            errors[.url] = "Ungültige URL"
+            errors[.url] = String(localized: "Ungültige URL")
         }
         if username.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            errors[.username] = "Bitte Benutzer eingeben"
+            errors[.username] = String(localized: "Bitte Benutzer eingeben")
         }
         if password.isEmpty {
-            errors[.password] = "Bitte Passwort eingeben"
+            errors[.password] = String(localized: "Bitte Passwort eingeben")
         }
         self.errors = errors
         return errors.isEmpty
@@ -69,7 +69,9 @@ final class SettingsViewModel {
         do {
             let appName = try await client.testConnection()
             await client.logout()
-            if !quiet { app.toasts.show("Verbindung erfolgreich (\(appName)).") }
+            if !quiet {
+                app.toasts.show(String(localized: "Verbindung erfolgreich (\(appName))."))
+            }
             return true
         } catch let failure as AMPError {
             app.toasts.show(failure.message, isError: true)
@@ -93,7 +95,7 @@ final class SettingsViewModel {
             app.toasts.show(error.localizedDescription, isError: true)
             return false
         }
-        app.toasts.show("Einstellungen gespeichert.")
+        app.toasts.show(String(localized: "Einstellungen gespeichert."))
         return true
     }
 
@@ -106,9 +108,11 @@ final class SettingsViewModel {
         defer { busy = false }
         let confirmed = await dialogs.confirm(
             ConfirmationPrompt(
-                title: "Zugangsdaten löschen?",
-                message: "Server-URL, Benutzer und Passwort werden von diesem Gerät entfernt.",
-                confirmLabel: "Löschen",
+                title: String(localized: "Zugangsdaten löschen?"),
+                message: String(
+                    localized:
+                        "Server-URL, Benutzer und Passwort werden von diesem Gerät entfernt."),
+                confirmLabel: String(localized: "Löschen"),
                 isDestructive: true
             ))
         guard confirmed else { return false }

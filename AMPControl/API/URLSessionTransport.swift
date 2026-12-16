@@ -18,7 +18,7 @@ final class URLSessionTransport: HTTPTransport {
 
     func post(_ url: URL, body: Data) async throws -> HTTPResponse {
         if closed.withLock({ $0 }) {
-            throw TransportError.failed("Die Verbindung wurde geschlossen.")
+            throw TransportError.failed(String(localized: "Die Verbindung wurde geschlossen."))
         }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"

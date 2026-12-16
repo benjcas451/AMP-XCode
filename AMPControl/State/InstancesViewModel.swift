@@ -87,12 +87,21 @@ final class InstancesViewModel {
                 actions.beginConfirmation(id)
                 let confirmed = await dialogs.confirm(
                     ConfirmationPrompt(
-                        title: running ? "Instanz starten?" : "Instanz stoppen?",
+                        title: running
+                            ? String(localized: "Instanz starten?")
+                            : String(localized: "Instanz stoppen?"),
                         message: running
-                            ? "\(instance.displayName): Die AMP-Instanz ist nicht gestartet. Jetzt starten?"
-                            : "\(instance.displayName): Die gesamte AMP-Instanz wird gestoppt. "
-                                + "Ein laufender Server wird dabei ebenfalls beendet.",
-                        confirmLabel: running ? "Instanz starten" : "Instanz stoppen",
+                            ? String(
+                                localized:
+                                    "\(instance.displayName): Die AMP-Instanz ist nicht gestartet. Jetzt starten?"
+                            )
+                            : String(
+                                localized:
+                                    "\(instance.displayName): Die gesamte AMP-Instanz wird gestoppt. Ein laufender Server wird dabei ebenfalls beendet."
+                            ),
+                        confirmLabel: running
+                            ? String(localized: "Instanz starten")
+                            : String(localized: "Instanz stoppen"),
                         isDestructive: !running
                     ))
                 if !confirmed {
@@ -108,7 +117,10 @@ final class InstancesViewModel {
                 try await client.stopInstanceProcess(instance)
             }
             guard isActive() else { return }
-            toasts.show(running ? "Instanz wird gestartet …" : "Instanz wird gestoppt …")
+            toasts.show(
+                running
+                    ? String(localized: "Instanz wird gestartet …")
+                    : String(localized: "Instanz wird gestoppt …"))
             // Keep controls disabled until ADS reports the actual process state.
             for attempt in 0...15 {
                 await load()
@@ -121,8 +133,10 @@ final class InstancesViewModel {
                 guard isActive() else { return }
             }
             toasts.show(
-                "Der Statuswechsel wurde noch nicht bestätigt. "
-                    + "Bitte die Instanzliste aktualisieren.")
+                String(
+                    localized:
+                        "Der Statuswechsel wurde noch nicht bestätigt. Bitte die Instanzliste aktualisieren."
+                ))
         } catch let failure as AMPError {
             if isActive() { toasts.show(failure.message) }
         } catch {}

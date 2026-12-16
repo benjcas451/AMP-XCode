@@ -110,14 +110,19 @@ private struct CodeTextView: UIViewRepresentable {
     func makeUIView(context: Context) -> UITextView {
         let view = UITextView()
         view.delegate = context.coordinator
-        view.font = .monospacedSystemFont(
-            ofSize: UIFont.preferredFont(forTextStyle: .footnote).pointSize, weight: .regular)
+        view.font = UIFontMetrics(forTextStyle: .footnote).scaledFont(
+            for: .monospacedSystemFont(ofSize: 13, weight: .regular))
+        view.adjustsFontForContentSizeCategory = true
         view.autocorrectionType = .no
         view.autocapitalizationType = .none
         view.spellCheckingType = .no
+        view.inlinePredictionType = .no
         view.smartQuotesType = .no
         view.smartDashesType = .no
         view.smartInsertDeleteType = .no
+        if #available(iOS 18.0, *) {
+            view.writingToolsBehavior = .none
+        }
         view.keyboardDismissMode = .interactive
         view.alwaysBounceVertical = true
         view.backgroundColor = .clear
@@ -163,8 +168,8 @@ struct NBTNodeView: View {
                             .accessibilityIdentifier("file-editor-details")
                     } footer: {
                         Text(
-                            "Ein laufender Server überschreibt Änderungen an seinen Weltdaten. "
-                                + "Am besten vor dem Bearbeiten stoppen.")
+                            "Ein laufender Server überschreibt Änderungen an seinen Weltdaten. Am besten vor dem Bearbeiten stoppen."
+                        )
                     }
                 }
                 Section {
@@ -240,8 +245,8 @@ private struct NBTRowLabel: View {
     var body: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(child.name.isEmpty ? "(ohne Namen)" : child.name)
-                Text(child.value.summary.isEmpty ? "(leer)" : child.value.summary)
+                Text(child.name.isEmpty ? String(localized: "(ohne Namen)") : child.name)
+                Text(child.value.summary.isEmpty ? String(localized: "(leer)") : child.value.summary)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .lineLimit(2)

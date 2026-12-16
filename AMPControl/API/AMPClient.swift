@@ -17,8 +17,10 @@ struct AMPError: Error, Equatable, LocalizedError {
 
     static func methodUnavailable(module: String, method: String) -> AMPError {
         var error = AMPError(
-            "API-Methode „\(method)“ nicht gefunden (Modul \(module)). "
-                + "Diese Funktion wird von dieser AMP-Installation nicht bereitgestellt."
+            String(
+                localized:
+                    "API-Methode „\(method)“ nicht gefunden (Modul \(module)). Diese Funktion wird von dieser AMP-Installation nicht bereitgestellt."
+            )
         )
         error.unavailableMethod = MethodReference(module: module, method: method)
         return error
@@ -115,7 +117,7 @@ final class AMPClient {
     ) async throws -> JSONValue {
         let prefix = instanceID.map { "/API/ADSModule/Servers/\($0)" } ?? ""
         guard let url = URL(string: "\(baseURL)\(prefix)/API/\(module)/\(method)") else {
-            throw AMPError("Verbindung fehlgeschlagen: ungültige Server-URL.")
+            throw AMPError(String(localized: "Verbindung fehlgeschlagen: ungültige Server-URL."))
         }
         var body = params
         if let session { body["SESSIONID"] = .string(session) }
@@ -124,17 +126,18 @@ final class AMPClient {
         do {
             response = try await transport.post(url, body: JSONEncoder().encode(body))
         } catch TransportError.timedOut {
-            throw AMPError("Zeitüberschreitung – Server nicht erreichbar.")
+            throw AMPError(String(localized: "Zeitüberschreitung – Server nicht erreichbar."))
         } catch TransportError.failed(let reason) {
-            throw AMPError("Verbindung fehlgeschlagen: \(reason)")
+            throw AMPError(String(localized: "Verbindung fehlgeschlagen: \(reason)"))
         } catch is CancellationError {
             throw CancellationError()
         } catch {
-            throw AMPError("Verbindung fehlgeschlagen: \(error.localizedDescription)")
+            throw AMPError(
+                String(localized: "Verbindung fehlgeschlagen: \(error.localizedDescription)"))
         }
 
         let status = response.statusCode
-        let httpError = AMPError("HTTP \(status) bei \(module)/\(method)")
+        let httpError = AMPError(String(localized: "HTTP \(status) bei \(module)/\(method)"))
         if status == 401 || status == 403 { throw Unauthorized() }
         if response.body.isEmpty && status == 200 { return .null }
 
@@ -143,7 +146,7 @@ final class AMPClient {
             decoded = try JSONDecoder().decode(JSONValue.self, from: response.body)
         } catch {
             if status != 200 { throw httpError }
-            throw AMPError("Ungültige Antwort vom Server (kein JSON).")
+            throw AMPError(String(localized: "Ungültige Antwort vom Server (kein JSON)."))
         }
 
         if let object = decoded.objectValue {
@@ -198,12 +201,12 @@ final class AMPClient {
             let reason = result?.text("resultReason") ?? ""
             throw AMPError(
                 reason.isEmpty
-                    ? "Anmeldung fehlgeschlagen. Benutzer oder Passwort falsch?"
-                    : "Anmeldung fehlgeschlagen: \(reason)"
+                    ? String(localized: "Anmeldung fehlgeschlagen. Benutzer oder Passwort falsch?")
+                    : String(localized: "Anmeldung fehlgeschlagen: \(reason)")
             )
         }
         guard let sessionID = result.text("sessionID"), !sessionID.isEmpty else {
-            throw AMPError("Anmeldung fehlgeschlagen: keine Session erhalten.")
+            throw AMPError(String(localized: "Anmeldung fehlgeschlagen: keine Session erhalten."))
         }
         return sessionID
     }
@@ -273,7 +276,7 @@ final class AMPClient {
                 do {
                     result = try await send()
                 } catch is Unauthorized {
-                    throw AMPError("Keine Berechtigung für \(module)/\(method).")
+                    throw AMPError(String(localized: "Keine Berechtigung für \(module)/\(method)."))
                 }
             }
             markMethodSupported(method, module: module, instanceID: instanceID)
@@ -292,17 +295,17 @@ final class AMPClient {
         do {
             info = try await post("Core", "GetModuleInfo", [:])
         } catch is Unauthorized {
-            throw AMPError("Keine Berechtigung für Core/GetModuleInfo.")
+            throw AMPError(String(localized: "Keine Berechtigung für \("Core")/\("GetModuleInfo")."))
         }
         guard let module = info.objectValue, module["Author"] == "CubeCoders Limited" else {
-            throw AMPError("Unter dieser URL läuft kein AMP-Panel.")
+            throw AMPError(String(localized: "Unter dieser URL läuft kein AMP-Panel."))
         }
         adsSession = nil
         adsLogin = nil
         do {
             _ = try await adsSessionID()
         } catch is Unauthorized {
-            throw AMPError("Keine Berechtigung für Core/Login.")
+            throw AMPError(String(localized: "Keine Berechtigung für \("Core")/\("Login")."))
         }
         return module.text("AppName") ?? "AMP"
     }
@@ -417,7 +420,7 @@ final class AMPClient {
     }
 
     func createBackup(_ id: String, name: String) async throws {
-        let title = try nonEmpty(name, or: "Backup-Name darf nicht leer sein.")
+        let title = try nonEmpty(name, or: String(localized: "Backup-Name darf nicht leer sein."))
         try await action(
             "LocalFileBackupPlugin", "TakeBackup",
             ["Title": .string(title), "Description": "", "Sticky": false],
@@ -425,14 +428,16 @@ final class AMPClient {
     }
 
     func restoreBackup(_ id: String, backupID: String) async throws {
-        let backupID = try nonEmpty(backupID, or: "Backup-ID darf nicht leer sein.")
+        let backupID = try nonEmpty(
+            backupID, or: String(localized: "Backup-ID darf nicht leer sein."))
         try await action(
             "LocalFileBackupPlugin", "RestoreBackup", ["BackupId": .string(backupID)],
             instanceID: id)
     }
 
     func deleteBackup(_ id: String, backupID: String) async throws {
-        let backupID = try nonEmpty(backupID, or: "Backup-ID darf nicht leer sein.")
+        let backupID = try nonEmpty(
+            backupID, or: String(localized: "Backup-ID darf nicht leer sein."))
         try await action(
             "LocalFileBackupPlugin", "DeleteLocalBackup", ["BackupId": .string(backupID)],
             instanceID: id)
@@ -458,14 +463,14 @@ final class AMPClient {
     }
 
     func createDirectory(_ id: String, path: String) async throws {
-        let path = try nonEmpty(path, or: "Pfad darf nicht leer sein.")
+        let path = try nonEmpty(path, or: String(localized: "Pfad darf nicht leer sein."))
         try await action(
             "FileManagerPlugin", "CreateDirectory", ["NewPath": .string(path)], instanceID: id)
     }
 
     /// Moves a file or directory to AMP's trash.
     func deleteFile(_ id: String, path: String, isDirectory: Bool = false) async throws {
-        let path = try nonEmpty(path, or: "Pfad darf nicht leer sein.")
+        let path = try nonEmpty(path, or: String(localized: "Pfad darf nicht leer sein."))
         try await action(
             "FileManagerPlugin",
             isDirectory ? "TrashDirectory" : "TrashFile",
@@ -479,7 +484,7 @@ final class AMPClient {
         let oldPath = path.trimmingCharacters(in: .whitespacesAndNewlines)
         let newName = newName.trimmingCharacters(in: .whitespacesAndNewlines)
         if oldPath.isEmpty || newName.isEmpty {
-            throw AMPError("Umbenennen benötigt gültige Dateinamen.")
+            throw AMPError(String(localized: "Umbenennen benötigt gültige Dateinamen."))
         }
         try await action(
             "FileManagerPlugin",
@@ -497,12 +502,16 @@ final class AMPClient {
     static let fileChunkSize = 256 * 1024
     /// Larger files are not loaded for editing.
     static let maxEditableFileSize = 8 * 1024 * 1024
-    static let fileTooLarge = AMPError(
-        "Die Datei ist zu groß, um sie in der App zu bearbeiten (maximal 8 MB).")
+    static var fileTooLarge: AMPError {
+        AMPError(
+            String(
+                localized:
+                    "Die Datei ist zu groß, um sie in der App zu bearbeiten (maximal 8 MB)."))
+    }
 
     /// Downloads a file.
     func readFile(_ id: String, path: String) async throws -> Data {
-        let path = try nonEmpty(path, or: "Pfad darf nicht leer sein.")
+        let path = try nonEmpty(path, or: String(localized: "Pfad darf nicht leer sein."))
         var data = Data()
         while true {
             let chunk = try await readFileChunk(
@@ -587,7 +596,7 @@ final class AMPClient {
         from source: URL,
         progress: @MainActor (_ sent: Int, _ total: Int) -> Void = { _, _ in }
     ) async throws -> Int {
-        let path = try nonEmpty(path, or: "Pfad darf nicht leer sein.")
+        let path = try nonEmpty(path, or: String(localized: "Pfad darf nicht leer sein."))
         let handle = try FileHandle(forReadingFrom: source)
         defer { try? handle.close() }
         let total = Int(try handle.seekToEnd())
@@ -613,7 +622,7 @@ final class AMPClient {
     /// Replaces the contents of a file and reads them back to make sure
     /// that the file now holds exactly `data`.
     func writeFile(_ id: String, path: String, data: Data) async throws {
-        let path = try nonEmpty(path, or: "Pfad darf nicht leer sein.")
+        let path = try nonEmpty(path, or: String(localized: "Pfad darf nicht leer sein."))
         if data.count > Self.maxEditableFileSize { throw Self.fileTooLarge }
         try await writeFileChunks(id, path: path, data: data)
         var stored = try await readFile(id, path: path)
@@ -626,8 +635,10 @@ final class AMPClient {
         }
         guard stored == data else {
             throw AMPError(
-                "Die Datei wurde nicht vollständig gespeichert. Bitte den Inhalt auf dem "
-                    + "Server prüfen.")
+                String(
+                    localized:
+                        "Die Datei wurde nicht vollständig gespeichert. Bitte den Inhalt auf dem Server prüfen."
+                ))
         }
     }
 
@@ -651,7 +662,7 @@ final class AMPClient {
     }
 
     func setSetting(_ id: String, node: String, value: String) async throws {
-        let node = try nonEmpty(node, or: "Setting-Name darf nicht leer sein.")
+        let node = try nonEmpty(node, or: String(localized: "Setting-Name darf nicht leer sein."))
         try await action(
             "Core", "SetConfig", ["node": .string(node), "value": .string(value)], instanceID: id)
     }
@@ -673,7 +684,7 @@ final class AMPClient {
     }
 
     func setTaskEnabled(_ id: String, taskID: String, enabled: Bool) async throws {
-        let taskID = try nonEmpty(taskID, or: "Task-ID darf nicht leer sein.")
+        let taskID = try nonEmpty(taskID, or: String(localized: "Task-ID darf nicht leer sein."))
         try await action(
             "Core", "SetTriggerEnabled", ["Id": .string(taskID), "Enabled": .bool(enabled)],
             instanceID: id)
@@ -720,12 +731,14 @@ final class AMPClient {
         throws -> T
     {
         if isFailure(value) {
-            throw AMPError(value.objectValue?.text("Reason") ?? "Abruf von \(method) fehlgeschlagen.")
+            throw AMPError(
+                value.objectValue?.text("Reason")
+                    ?? String(localized: "Abruf von \(method) fehlgeschlagen."))
         }
         do {
             return try parse(value)
         } catch is InvalidResponse {
-            throw AMPError("Ungültige Antwort bei \(method).")
+            throw AMPError(String(localized: "Ungültige Antwort bei \(method)."))
         }
     }
 
@@ -766,7 +779,8 @@ final class AMPClient {
         let result = try await call(module, method, params, instanceID: instanceID)
         if isFailure(result) {
             let reason = result.objectValue?.text("Reason") ?? ""
-            throw AMPError(reason.isEmpty ? "\(method) fehlgeschlagen." : reason)
+            throw AMPError(
+                reason.isEmpty ? String(localized: "\(method) fehlgeschlagen.") : reason)
         }
     }
 }

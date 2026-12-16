@@ -11,7 +11,7 @@ struct TextDocument: Equatable, Sendable {
             case .json: "JSON"
             case .xml: "XML"
             case .csv: "CSV"
-            case .plain: "Text"
+            case .plain: String(localized: "Text")
             }
         }
     }
@@ -22,7 +22,7 @@ struct TextDocument: Equatable, Sendable {
         var label: String {
             switch self {
             case .utf8: "UTF-8"
-            case .utf8WithBOM: "UTF-8 mit BOM"
+            case .utf8WithBOM: String(localized: "UTF-8 mit BOM")
             case .latin1: "ISO-8859-1"
             }
         }
@@ -33,8 +33,12 @@ struct TextDocument: Equatable, Sendable {
     var encoding: Encoding
     var usesCRLF: Bool
 
-    static let binaryFile = FileFormatError(
-        "Die Datei ist keine Textdatei und kann nicht in der App bearbeitet werden.")
+    static var binaryFile: FileFormatError {
+        FileFormatError(
+            String(
+                localized:
+                    "Die Datei ist keine Textdatei und kann nicht in der App bearbeitet werden."))
+    }
 
     private static let byteOrderMark: [UInt8] = [0xEF, 0xBB, 0xBF]
 
@@ -97,8 +101,10 @@ struct TextDocument: Equatable, Sendable {
         case .latin1:
             guard let data = text.data(using: .isoLatin1) else {
                 throw FileFormatError(
-                    "Die Datei ist in ISO-8859-1 gespeichert; der Text enthält Zeichen, "
-                        + "die es dort nicht gibt.")
+                    String(
+                        localized:
+                            "Die Datei ist in ISO-8859-1 gespeichert; der Text enthält Zeichen, die es dort nicht gibt."
+                    ))
             }
             return data
         }
@@ -122,8 +128,10 @@ struct TextDocument: Equatable, Sendable {
         case .xml:
             let parser = XMLParser(data: Data(text.utf8))
             if parser.parse() { return nil }
-            let reason = parser.parserError?.localizedDescription ?? "Unbekannter Fehler"
-            return "Zeile \(parser.lineNumber), Spalte \(parser.columnNumber): \(reason)"
+            let reason =
+                parser.parserError?.localizedDescription ?? String(localized: "Unbekannter Fehler")
+            return String(
+                localized: "Zeile \(parser.lineNumber), Spalte \(parser.columnNumber): \(reason)")
         }
     }
 }

@@ -25,7 +25,7 @@ struct StateBadge: View {
             Circle()
                 .fill(color)
                 .frame(width: 10, height: 10)
-            Text(state?.label ?? "Instanz aus")
+            Text(state?.label ?? String(localized: "Instanz aus"))
                 .font(.caption)
                 .foregroundStyle(color)
                 .lineLimit(1)
